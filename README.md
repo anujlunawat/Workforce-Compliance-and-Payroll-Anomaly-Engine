@@ -1,131 +1,62 @@
-Workforce Compliance and Payroll Anomaly Engine
+<h1>Workforce Compliance and Payroll Anomaly Engine</h1>
 
-This project implements a rule-based system that analyzes employee attendance, salary components, and leave patterns to detect payroll inconsistencies and HR compliance issues. The system is designed to mimic the type of automated validations used inside enterprise HRIS platforms such as Workday, SAP HCM, and Oracle HRMS, but in a lightweight and developer-friendly architecture.
+<p>
+This project implements a rule-based system that analyzes employee attendance, salary components, and leave patterns to detect payroll inconsistencies and HR compliance issues. The system is designed to mimic the type of automated validations used inside enterprise HRIS platforms, but in a lightweight and developer-friendly architecture.
+</p>
 
-The core idea behind this project is to evaluate data through rules that are stored and managed directly inside the database. This makes the system flexible, easy to update, and closer to how real compliance engines are structured in production environments.
+<h2>1. Project Overview</h2>
+<p>
+The focus of this project is backend logic rather than basic CRUD operations. All rules are stored 
+in a MySQL table, and the engine dynamically executes them to detect violations. SQL rules run directly, 
+while Python handlers interpret rules that involve patterns or sequences that SQL would complicate 
+(e.g., checking for consecutive leave days).
+</p>
 
-1. Project Overview
+<h2>2. Features</h2>
+<ul>
+  <li><strong>Dynamic rule evaluation:</strong> Rules are stored in the database and can be updated without editing code.</li>
+  <li><strong>Hybrid rule processing:</strong> SQL-based rules run directly; Python rules handle more complex cases.</li>
+  <li><strong>Structured MySQL schema:</strong> Includes departments, employees, attendance, leave records, salary components, rules, and violations.</li>
+  <li><strong>Automated reporting:</strong> Generates CSV and text-based summaries in the <code>reports/</code> directory.</li>
+  <li><strong>Extensible design:</strong> Adding a new rule only requires inserting it into the database.</li>
+</ul>
 
-Instead of building another CRUD application, this project focuses on the logic that sits behind HR and payroll systems:
-
-validating time entries
-
-checking salary consistency
-
-ensuring policy adherence
-
-detecting anomalies before payroll processing
-
-The engine supports both SQL-driven rules and Python-driven rules. SQL rules execute directly from the database, while Python rules handle logic that is too complex or unreadable to express in SQL.
-
-The output includes generated reports summarizing all violations, making it useful for auditing or analytics workflows.
-
-2. Features
-Dynamic Rule Evaluation
-
-Rules are stored in a database table and can be added or edited without changing Python code.
-
-SQL rules run dynamically using stored query strings.
-
-Python rules are triggered via rule markers and handle logic that SQL would overcomplicate (e.g., detecting consecutive leave sequences).
-
-Structured HR Database Schema
-
-The project contains a normalized MySQL data model with referential integrity and carefully chosen ON DELETE/UPDATE rules. Tables include:
-
-departments
-
-employees
-
-attendance
-
-salary components
-
-leave records
-
-payroll rules
-
-violations
-
-This mirrors the structure typically used in payroll and HR systems.
-
-End-to-End Reporting
-
-The engine generates two outputs inside the reports/ directory:
-
-a CSV report containing all detected violations
-
-a text-based summary report that reorganizes findings by severity and employee
-
-These reports can be reused for visualization, audit trails, or downstream analytics.
-
-Extensible Architecture
-
-The system is designed so additional rules or data sources can be integrated easily.
-Adding a new SQL rule only requires inserting a row into the payroll_rules table.
-Adding a new Python rule only requires adding a marker and a corresponding handler.
-
-3. Project Structure
+<h2>3. Project Structure</h2>
+<pre>
 workforce_compliance/
-│
-├── config.py                 # Loads MySQL credentials from .env
-├── db_setup.py               # Creates schema and inserts initial data
-├── rule_engine.py            # Evaluates SQL and Python compliance rules
-├── report_generator.py       # Produces CSV and text reports
-│
-├── schema/
-│   ├── create_tables.sql     # MySQL schema definition
-│   └── insert_data.sql       # Sample employee and attendance data
-│
-└── reports/                  # Auto-generated compliance and anomaly reports
+├── .env
+├── .gitignore
+├── config.py
+├── db_setup.py
+├── rule_engine.py
+├── report_generator.py
+└── schema/
+    ├── create_tables.sql
+    └── insert_data.sql
+</pre>
 
-4. Getting Started
-Install dependencies
+<h2>4. Getting Started</h2>
+
+<h3>Install dependencies</h3>
+<pre>
 pip install mysql-connector-python pandas python-dotenv
+</pre>
 
-Set up environment variables
-
-Create a .env file in the root directory:
-
+<h3>Create a .env file</h3>
+<pre>
 WC_MYSQL_HOST=localhost
 WC_MYSQL_PORT=3306
 WC_MYSQL_USER=root
 WC_MYSQL_PASS=
 WC_DB_NAME=workforce_compliance
+</pre>
 
-Create tables and insert base data
+<h3>Create tables and insert sample data</h3>
+<pre>
 python db_setup.py
+</pre>
 
-Run the compliance engine and generate reports
+<h3>Run the compliance engine and generate reports</h3>
+<pre>
 python report_generator.py
-
-
-Reports will appear in the reports/ folder.
-
-5. Why I Built This
-
-I wanted to work on something that goes beyond typical beginner projects and reflects real-world backend logic. Payroll and HR systems rely heavily on rule engines to detect inconsistencies and enforce policies. Re-creating a simplified version provided hands-on experience with:
-
-MySQL schema design
-
-hybrid SQL-Python rule execution
-
-data quality checks
-
-automated reporting
-
-backend engineering concepts used in enterprise software
-
-It also helped me think about how compliance logic is structured, executed, and maintained in large systems.
-
-6. Technologies Used
-
-Python
-
-MySQL
-
-Pandas
-
-Python-dotenv
-
-SQL (window functions, aggregations, joins)
+</pre>
